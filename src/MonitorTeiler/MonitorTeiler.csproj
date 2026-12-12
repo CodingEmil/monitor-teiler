@@ -8,6 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Product>MonitorTeiler</Product>
+    <Version>0.2.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DefineConstants Condition="'$(PublishSingleFile)' == 'true'">$(DefineConstants);PORTABLE_RELEASE</DefineConstants>
     <ApplicationIcon>MonitorTeiler.ico</ApplicationIcon>
     <Description>Auflösungswechsel für die Bildschirmfreigabe</Description>
   </PropertyGroup>
