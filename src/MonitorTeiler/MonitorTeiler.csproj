@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Product>MonitorTeiler</Product>
+    <ApplicationIcon>MonitorTeiler.ico</ApplicationIcon>
+    <Description>Auflösungswechsel für die Bildschirmfreigabe</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    <EmbeddedResource Include="MonitorTeiler.ico" LogicalName="MonitorTeiler.ico" />
+    <ProjectReference Include="../MonitorTeiler.Core/MonitorTeiler.Core.csproj" />
+  </ItemGroup>
+</Project>
