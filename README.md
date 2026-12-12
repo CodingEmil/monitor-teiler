@@ -1,44 +1,120 @@
-# MonitorTeiler für Windows
+﻿# MonitorTeiler
 
-MonitorTeiler passt den in Teams geteilten Bildschirm automatisch an das Format 16:9 an. Es läuft im Infobereich neben der Uhr und benötigt keine Administratorrechte.
+**Teile deinen Ultrawide in Microsoft Teams im Format 16:9.** MonitorTeiler passt die Auflösung des geteilten Bildschirms automatisch an. Sobald du die Freigabe beendest, bekommst du deine volle Arbeitsfläche zurück.
 
-## Starten
+[**MonitorTeiler für Windows herunterladen**](https://github.com/CodingEmil/monitor-teiler/releases/latest/download/MonitorTeiler.exe) · [Alle Downloads und Prüfsummen](https://github.com/CodingEmil/monitor-teiler/releases/latest) · [Was ist neu?](CHANGELOG.md)
 
-1. `MonitorTeiler.exe` aus dem [aktuellen GitHub-Release](https://github.com/CodingEmil/monitor-teiler/releases/latest) herunterladen und starten. Alternativ `MonitorTeiler-Windows-x64.7z` herunterladen und entpacken. Die EXE ist für Intel/AMD 64 Bit und benötigt weder einen Installer noch ein separates .NET. Ist das Monitor-Symbol nicht sichtbar, auf den Pfeil neben der Uhr klicken.
-2. Ein **Linksklick** auf das Symbol öffnet die Einstellungen. Bei der ersten Verwendung ist **Nur Seitenverhältnis anpassen** bereits aktiv. Für die Teams-Automatik musst du keinen Monitor auswählen. Als **Hauptauflösung** verwendet die App automatisch die von Windows gemeldete native Auflösung. Du kannst sie für jeden Monitor separat überschreiben und speichern. Ist die Auswahl nicht verfügbar, verwendet die App die native, ersatzweise die aktuelle Auflösung. Die Formatvorschau zeigt die Hauptauflösung und das Ergebnis beim Teilen. Wähle einen der beiden Modi.
-   - **Nur Seitenverhältnis anpassen** behält eine bestehende 16:9-Auflösung bei. Für andere Formate wählt die App die höchste vom jeweiligen Monitor unterstützte 16:9-Auflösung. Fehlt ein passender Modus, bleibt das Bild unverändert. Das ist die Voreinstellung bei neuen Installationen.
-   - **Feste Auflösung** verwendet den gewählten Wert auch auf einem 16:9-Monitor. Bestehende Installationen behalten ihre bisherige Auswahl, bis du den Modus änderst. Das Zeichen ≈ kennzeichnet ein angenähertes Format, etwa 21:9 für 3440 × 1440.
-3. Eine Teams-Freigabe starten. Für einen manuellen Test **Strg+Alt+F9** drücken oder per **Rechtsklick** auf das Symbol den **Präsentationsmodus** wählen. Beim ersten Wechsel pro Monitor und Modus innerhalb von **15 Sekunden** auf **Behalten** klicken; sonst stellt MonitorTeiler die vorherige Auflösung wieder her.
-4. Nach dem Ende der Teams-Freigabe schaltet die App auf die Hauptauflösung zurück. Einen manuellen Test beendest du mit derselben Aktion. Die App behält die ursprüngliche Bildwiederholrate bei, soweit der Monitor sie unterstützt. **Beenden** im Menü stellt sie ebenfalls wieder her. Beim Wechsel kann das Bild kurz schwarz werden oder Windows kann Fenster neu anordnen. Wenn das Bild gestreckt erscheint, beim Monitor oder Grafiktreiber die Skalierung mit beibehaltenem Seitenverhältnis wählen.
+![Ein Ultrawide mit 3440 × 1440 Pixeln wechselt für die Teams-Freigabe auf 2560 × 1440 im Format 16:9. Die Höhe bleibt gleich.](docs/images/ultrawide.svg)
 
-## Teams-Automatik (optional)
+**Windows x64 (Intel/AMD)** · Teams-Desktop-App auf Deutsch oder Englisch · Kein Installer und keine Administratorrechte erforderlich
 
-Bei neuen Installationen ist **Teams-Freigaben automatisch erkennen (experimentell)** eingeschaltet. Bestehende Einstellungen bleiben erhalten. Die Automatik lässt sich in den Einstellungen abschalten. Die App prüft alle 250 ms, ob die Teams-Desktop-App einen Freigaberahmen zeigt. Entspricht der rote Teams-Rahmen in Position und Größe genau einem Monitor, kann MonitorTeiler die Auflösung direkt wechseln. Könnte auch ein bildschirmfüllendes Fenster gemeint sein, wartet die App auf die ausdrückliche Bildschirmfreigabe in der Teams-Leiste. Fensterfreigaben, auch maximierte Fenster, lösen keinen Wechsel aus. Die Auswahl für den manuellen Wechsel bleibt erhalten.
+## Was sehen die anderen?
 
-Die Erkennung nutzt die deutsche oder englische Teams-Leiste. Es kann einige Sekunden dauern, bis Teams die Art der Freigabe anzeigt. Beim Wechsel kann Teams den Rahmen kurz ausblenden oder neu zeichnen. Deshalb prüft die App nach dem Verschwinden des Rahmens beim nächsten Durchlauf noch einmal, bevor sie die Hauptauflösung wiederherstellt. Manuell aktivierte Modi werden manuell beendet.
+Wenn du einen sehr breiten Desktop teilst, muss Teams das ganze Bild auf den Bildschirm der anderen Person einpassen. Auf einem 16:9-Laptop bleiben oben und unten oft schwarze Balken. Text und Tabellen werden entsprechend klein.
 
-Die Erkennung hängt von der Teams-Version ab. Fehlen eindeutige Angaben, bleibt die automatische Umschaltung aus. Teams im Browser wird nicht unterstützt. Die App erstellt keine Bildschirmaufnahmen und benötigt keinen Zugriff auf Teams-Konten.
-Der Moduswechsel wird nicht als neue Standardauflösung in die Registry geschrieben. Wird die App gewaltsam beendet, kann sie nicht mehr aktiv zurückschalten; bei Bedarf die Windows-Anzeigeeinstellungen verwenden. Einstellungen werden in `%LOCALAPPDATA%\MonitorTeiler\settings.json` gespeichert.
+![Beispiel aus Sicht der Teilnehmenden. Links ist der Projektplan zwischen schwarzen Balken klein zu sehen. Rechts füllt die 16:9-Freigabe den verfügbaren Platz aus.](docs/images/vergleich.svg)
 
-## Windows-Start und Updates
+*Beispiel mit demselben Projektplan auf zwei gleich großen 16:9-Anzeigeflächen. Wie groß der Inhalt tatsächlich erscheint, hängt auch vom Teams-Layout und der Windows-Skalierung ab.*
 
-Lege die EXE in einem dauerhaften, beschreibbaren Ordner ab, zum Beispiel unter `%LOCALAPPDATA%\Programs\MonitorTeiler`. Beim ersten Start der Release-EXE wird **Mit Windows starten** für dein Benutzerkonto aktiviert. Ein Linksklick auf das Tray-Symbol öffnet die Einstellungen im Vordergrund. Entferne den Haken und speichere, um den Autostart zu deaktivieren. Vor dem Löschen der EXE den Autostart ausschalten und die App über das Menü beenden.
+MonitorTeiler ändert die **Windows-Auflösung auf deinem eigenen Monitor**. Auf dem Ultrawide im Beispiel bleibt die volle Höhe von 1440 Pixeln erhalten. Während du teilst, hast du 2560 statt 3440 Pixel in der Breite. Windows kann dabei Fenster neu anordnen.
 
-Die installierte Version steht im Fenstertitel und links unten. **Nach Updates suchen** fragt das neueste stabile Release auf GitHub ab. Erst nach deiner Bestätigung lädt MonitorTeiler die neue EXE im Hintergrund herunter, vergleicht Dateigröße und SHA-256-Prüfsumme mit den Angaben im GitHub-Release und ersetzt die bisherige Datei am selben Ort. Die App startet neu und behält gespeicherte Einstellungen. Speichere Änderungen vor dem Update und beende zuerst den Präsentationsmodus. Für die Aktualisierung von v0.1.0 ist einmalig der manuelle Download nötig.
+## In drei Schritten zur ersten Freigabe
 
-## Versionierung
+1. **Herunterladen und starten.** Speichere die [MonitorTeiler.exe](https://github.com/CodingEmil/monitor-teiler/releases/latest/download/MonitorTeiler.exe) in einem dauerhaften, beschreibbaren Ordner, etwa `%LOCALAPPDATA%\Programs\MonitorTeiler`. Starte sie per Doppelklick. Das Monitor-Symbol erscheint neben der Windows-Uhr, eventuell unter dem kleinen Pfeil.
+2. **In Teams einen Bildschirm teilen.** Wähle im Teilen-Menü den ganzen Bildschirm aus. Die Automatik ist bei einer neuen Installation schon eingeschaltet. Auch bei mehreren Monitoren wählst du den Bildschirm nur in Teams aus.
+3. **Den ersten Wechsel bestätigen.** Ist das Bild gut zu sehen, klicke innerhalb von **15 Sekunden** auf **Behalten**. Ohne Bestätigung stellt MonitorTeiler die vorherige Auflösung wieder her. Die Bestätigung gilt für diesen Monitor und Anzeigemodus.
 
-Wir verwenden [Semantic Versioning](https://semver.org/lang/de/) mit dreiteiligen Versionsnummern und Git-Tags wie `v0.2.0`. Die Versionsnummer steht in der Projektdatei `src/MonitorTeiler/MonitorTeiler.csproj`. Fehlerkorrekturen erhöhen die Patch-Version, neue Funktionen die Minor-Version. Bis 1.0 können Minor-Releases auch inkompatible Änderungen enthalten. Ab 1.0 erhöhen inkompatible Änderungen die Major-Version. Änderungen pro Version stehen in [CHANGELOG.md](CHANGELOG.md).
+<p align="center">
+  <img src="docs/images/bestaetigen.png" width="448" alt="Bestätigungsdialog mit Countdown und den Schaltflächen Zurückstellen und Behalten">
+</p>
 
-Für ein Release die Projektversion und das Änderungsprotokoll aktualisieren, Tests und Build ausführen und denselben Commit mit `vX.Y.Z` markieren. Die Einzeldatei unter dem Namen `MonitorTeiler.exe` an das passende GitHub-Release hängen. Die Updateprüfung überspringt Entwürfe und Vorabversionen.
+**Tipp vor dem ersten Meeting:** Drücke <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>F9</kbd>, bestätige den Wechsel und drücke die Kombination erneut. So kannst du die Auflösung vorab ausprobieren. Einen manuell gestarteten Wechsel beendest du ebenfalls manuell.
 
-## Selbst bauen und prüfen
+## Was passiert bei zwei Monitoren?
 
-Mit dem .NET 10 SDK (Build auch unter Linux möglich):
+Angenommen, du arbeitest an einem Ultrawide und daneben steht ein 16:9-Monitor. In der Standardeinstellung **Nur Seitenverhältnis anpassen** verhält sich die App so, wenn der Ultrawide 2560 × 1440 unterstützt.
+
+| Was du in Teams teilst | Ultrawide | Zweiter Monitor |
+| --- | --- | --- |
+| Den ganzen Ultrawide | **2560 × 1440** | 2560 × 1440, unverändert |
+| Den ganzen 16:9-Monitor | 3440 × 1440, unverändert | 2560 × 1440, unverändert |
+| Ein einzelnes Fenster | 3440 × 1440, unverändert | 2560 × 1440, unverändert |
+| Nach Ende der Freigabe | 3440 × 1440 | 2560 × 1440 |
+
+## Deine Einstellungen
+
+Ein **Linksklick auf das Monitor-Symbol** öffnet die Einstellungen. Links siehst du die Formate vor und während der Freigabe. Mit einem Rechtsklick öffnest du das Menü für den manuellen Wechsel und zum Beenden.
+
+<p align="center">
+  <img src="docs/images/einstellungen.png" width="788" alt="MonitorTeiler-Einstellungen mit Formatvorschau, Auswahl des Monitors, Hauptauflösung, beiden Freigabemodi, Teams-Automatik, Autostart und Updateprüfung">
+</p>
+
+### Welcher Modus passt zu dir?
+
+- **Nur Seitenverhältnis anpassen** ist die Voreinstellung. Ein 16:9-Bildschirm behält seine Auflösung. Bei anderen Formaten wählt die App die höchste verfügbare 16:9-Auflösung des geteilten Monitors. Fehlt ein passender Modus, bleibt das Bild unverändert.
+- **Feste Auflösung** eignet sich, wenn du zum Beispiel immer in **1920 × 1080** präsentieren möchtest. Der gewählte Wert gilt auch für 16:9-Monitore, sofern sie ihn unterstützen.
+
+Unter **Hauptauflösung nach der Freigabe** kannst du für jeden Monitor die native Auflösung übernehmen oder eine eigene wählen. Wähle dazu oben den jeweiligen Monitor und speichere die Änderung. Diese Auswahl bestimmt auch den Monitor für den Hotkey. Die Teams-Automatik richtet sich weiterhin nach deiner Freigabe.
+
+## Häufige Fragen
+
+<details>
+<summary><strong>Wie erkennt die App meinen geteilten Bildschirm?</strong></summary>
+
+MonitorTeiler prüft alle 250 Millisekunden die Position und Größe des roten Teams-Freigaberahmens. Passt der Rahmen zu genau einem Monitor, kann die App direkt umschalten. Könnte auch ein bildschirmfüllendes Fenster gemeint sein, wartet sie auf die Freigabeart in der Teams-Leiste. Das kann einige Sekunden dauern. Beim Ende der Freigabe prüft die App kurz nach, ob Teams den Rahmen nur neu zeichnet.
+
+Die Erkennung ist experimentell und hängt von der Teams-Version ab. Sie funktioniert mit der Desktop-App auf Deutsch oder Englisch. Für Teams im Browser kannst du den Hotkey verwenden.
+
+</details>
+
+<details>
+<summary><strong>Was hilft bei einem gestreckten Bild oder einer verpassten Rückschaltung?</strong></summary>
+
+Beim Wechsel kann der Monitor kurz schwarz werden. Falls das Bild danach gestreckt wirkt, wähle am Monitor oder im Grafiktreiber eine Skalierung, die das Seitenverhältnis beibehält. MonitorTeiler behält die Bildwiederholrate bei, soweit der gewählte Modus sie unterstützt.
+
+Mit **Strg + Alt + F9** oder über das Tray-Menü kannst du einen aktiven Wechsel rückgängig machen. Auch **Beenden** stellt die Auflösung wieder her. Falls die App gewaltsam beendet wurde, wähle in den Windows-Anzeigeeinstellungen die gewünschte Auflösung.
+
+</details>
+
+<details>
+<summary><strong>Welche Daten verwendet MonitorTeiler?</strong></summary>
+
+Die Erkennung läuft lokal. MonitorTeiler erstellt keine Bildschirmaufnahmen und benötigt keinen Zugriff auf dein Teams-Konto. Die Einstellungen liegen unter `%LOCALAPPDATA%\MonitorTeiler\settings.json`. Die vorübergehende Auflösung wird nicht als Windows-Standard gespeichert.
+
+</details>
+
+<details>
+<summary><strong>Wie funktionieren Autostart und Updates?</strong></summary>
+
+**Mit Windows starten** ist bei der Release-EXE standardmäßig aktiviert. Entferne den Haken und speichere, um den Autostart für dein Benutzerkonto auszuschalten. Vor dem Löschen der EXE deaktiviere den Autostart und beende die App über das Tray-Menü.
+
+Deine Version steht links unten im Fenster. **Nach Updates suchen** fragt das neueste stabile Release auf GitHub ab. Speichere vorher deine Änderungen und beende den Präsentationsmodus. Nach deiner Bestätigung lädt die App die neue EXE im Hintergrund herunter, prüft Dateigröße und SHA-256-Prüfsumme, ersetzt die bisherige Datei und startet neu. Gespeicherte Einstellungen bleiben erhalten.
+
+Für den Wechsel von v0.1.0 beendest du die alte App und ersetzt die EXE einmalig von Hand.
+
+</details>
+
+## Für Entwickler
+
+<details>
+<summary><strong>Selbst bauen und testen</strong></summary>
+
+Mit dem .NET 10 SDK kannst du die Logiktests ausführen und eine eigenständige Windows-x64-EXE erstellen.
 
 ```sh
 dotnet run --project tests/MonitorTeiler.Tests -c Release
 dotnet publish src/MonitorTeiler -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist/win-x64
 ```
 
-Die automatischen Tests prüfen Auflösungsauswahl, Bildwiederholrate, Teams-Signalfilterung und manuellen Eingriff. Zusätzlich auf Windows testen: die erste Umstellung absichtlich ablaufen lassen; dann bestätigen und per Hotkey zurückschalten; zuletzt die optionale Erkennung in einem Teams-Testanruf mit der eigenen Version ausprobieren.
+Die Tests prüfen unter anderem Auflösungswahl, Seitenverhältnisse, Freigabewechsel und Updateprüfung. Teste unter Windows zusätzlich die automatische Rückstellung nach 15 Sekunden, den Hotkey, eine Bildschirmfreigabe und eine Fensterfreigabe mit deiner Teams-Version.
+
+</details>
+
+<details>
+<summary><strong>Versionierung und Releases</strong></summary>
+
+Die [Projektdatei](src/MonitorTeiler/MonitorTeiler.csproj) enthält die Version nach [Semantic Versioning](https://semver.org/lang/de/). Fehlerkorrekturen erhöhen die Patch-Version, neue Funktionen die Minor-Version. Bis 1.0 können Minor-Releases auch inkompatible Änderungen enthalten. Ab 1.0 erhöhen inkompatible Änderungen die Major-Version.
+
+Für ein Release aktualisierst du die Projektversion und das [Änderungsprotokoll](CHANGELOG.md), führst Tests und Build aus und markierst denselben Commit mit `vX.Y.Z`. Hänge die Einzeldatei unter dem Namen `MonitorTeiler.exe` an das passende GitHub-Release. Die Updateprüfung überspringt Entwürfe und Vorabversionen.
+
+</details>

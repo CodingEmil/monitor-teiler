@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="424" viewBox="0 0 1200 424" role="img" aria-labelledby="title description">
+  <title id="title">So kann die Freigabe auf einem 16:9-Bildschirm aussehen</title>
+  <desc id="description">Links erscheint der Projektplan mit Balken oben und unten. Rechts füllt er die verfügbare Fläche aus.</desc>
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1">
+      <stop stop-color="#bfdadf"/><stop offset="1" stop-color="#99b7d0"/>
+    </linearGradient>
+    <g id="plan" font-family="Segoe UI, Arial, sans-serif">
+
+      <rect x="29" y="24" width="454" height="246" rx="8" fill="#204766" opacity=".22"/>
+      <rect x="29" y="19" width="454" height="246" rx="8" fill="#fff"/>
+      <path d="M37 19H475q8 0 8 8v22H29V27q0-8 8-8" fill="#243f5b"/>
+      <path d="M47 34h17m-17-5h17m-17 10h17m365-5h9m11-4h8v8h-8zm19 0 8 8m0-8-8 8" stroke="#cfdee9" fill="none" stroke-width="1.5"/>
+      <g fill="#18374d">
+        <text x="54" y="91" font-size="26" font-weight="700">Projektplan</text>
+        <g font-size="17">
+          <text x="54" y="158">Entwurf</text><text x="54" y="195">Umsetzung</text><text x="54" y="232">Test</text>
+        </g>
+      </g>
+      <g font-size="14" font-weight="600" fill="#49647c" text-anchor="middle">
+        <text x="218" y="122">Mo</text><text x="271" y="122">Di</text><text x="324" y="122">Mi</text><text x="377" y="122">Do</text><text x="430" y="122">Fr</text>
+      </g>
+      <path d="M54 132h403M54 169h403M54 206h403M54 243h403M191 104v139m53-139v139m53-139v139m53-139v139m53-139v139m54-139v139" stroke="#dbe4eb" fill="none"/>
+      <rect x="197" y="141" width="94" height="19" rx="5" fill="#208e83"/>
+      <rect x="250" y="178" width="147" height="19" rx="5" fill="#587dbf"/>
+      <rect x="356" y="215" width="95" height="19" rx="5" fill="#ea9961"/>
+    </g>
+  </defs>
+  <rect width="1200" height="424" rx="22" fill="#edf3f7"/>
+  <g fill="#18374d" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">
+    <text x="316" y="54">Ultrawide teilen</text>
+    <text x="884" y="54" fill="#00685f">Mit MonitorTeiler</text>
+  </g>
+  <rect x="51" y="81" width="530" height="306" rx="12" fill="#102236"/>
+  <rect x="619" y="81" width="530" height="306" rx="12" fill="#102236"/>
+  <rect x="60" y="90" width="512" height="288" fill="#040c17"/>
+  <rect x="60" y="126.84" width="512" height="214.32" fill="url(#desk)"/>
+  <use xlink:href="#plan" transform="translate(125.49 126.84) scale(.744186)"/>
+  <rect x="628" y="90" width="512" height="288" fill="url(#desk)"/>
+  <use xlink:href="#plan" x="628" y="90"/>
+</svg>
